@@ -1,0 +1,222 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Oswald', 'Impact', ui-sans-serif, system-ui, sans-serif;
+    --color-amber-glow: #ff9f1a;
+    --color-ember: #ff5a00;
+    --color-steel: #1a1d21;
+    --color-armor: #121417;
+    --color-panel: #1c2026;
+    --color-panel-light: #252b33;
+    --color-line: #343b45;
+    --color-frost: #8fd3ff;
+    --color-ice: #dff3ff;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply bg-armor text-zinc-100 antialiased; font-family: var(--font-sans); }
+    h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: 0.02em; }
+    ::selection { @apply bg-orange-500/40 text-white; }
+}
+
+@layer components {
+    .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+    .panel {
+        @apply rounded-2xl border border-line/80 bg-panel/90 backdrop-blur;
+        box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .panel-soft { @apply rounded-xl border border-line/70 bg-panel-light/70; }
+    .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-orange-600 to-amber-500 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-black transition hover:from-orange-500 hover:to-amber-400 focus:outline-none focus:ring-2 focus:ring-orange-400/60; }
+    .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-orange-500/50 bg-orange-500/10 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-orange-200 transition hover:bg-orange-500/20 hover:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400/60; }
+    .section-kicker { @apply text-xs font-semibold uppercase tracking-[0.35em] text-orange-400; }
+    .section-title { @apply mt-2 font-display text-3xl uppercase tracking-wide text-white sm:text-4xl lg:text-5xl; }
+    .section-text { @apply mt-4 max-w-3xl text-base leading-7 text-zinc-300; }
+    .nav-link { @apply rounded-md px-3 py-2 text-sm font-medium text-zinc-300 transition hover:bg-white/5 hover:text-orange-300; }
+    .nav-link-active { @apply bg-orange-500/15 text-orange-300; }
+    .stat-card {
+        @apply rounded-2xl border border-line/80 bg-panel/90 p-5 backdrop-blur;
+        box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .tag { @apply inline-flex items-center rounded-full border border-orange-500/30 bg-orange-500/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-orange-200; }
+    .filter-btn { @apply inline-flex items-center rounded-lg border border-line/70 px-3 py-2 text-sm text-zinc-300 transition hover:border-orange-500/40 hover:text-white; }
+    .filter-btn-active { @apply border-orange-500/50 bg-orange-500/20 text-orange-200 hover:text-orange-200; }
+    .tree-node { @apply relative flex min-h-16 items-center justify-center rounded-lg border border-line/70 bg-black/30 px-2 py-2 text-center text-[10px] font-semibold uppercase leading-tight tracking-wide break-words text-zinc-300 transition hover:border-orange-500/60 hover:bg-orange-500/10 hover:text-orange-200; }
+    .tree-linked::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: -6px;
+        width: 6px;
+        height: 2px;
+        background: linear-gradient(90deg, #4b5563, #ff9f1a);
+        z-index: 2;
+    }
+    .tree-tier-head { @apply rounded-md border border-line/50 bg-black/30 py-1 text-center text-[10px] font-semibold uppercase tracking-wider text-zinc-500; }
+    .tree-tier-head-xi { @apply border-amber-400/50 bg-amber-400/10 text-amber-200; }
+    .tree-node-xi {
+        @apply border-amber-400/70 bg-gradient-to-b from-amber-500/25 to-orange-600/10 text-amber-100;
+        flex-direction: column;
+        gap: 2px;
+        min-height: 4.5rem;
+        box-shadow: 0 0 18px rgba(255, 159, 26, .25);
+    }
+    .tree-node-xi:hover { @apply border-amber-300 bg-amber-500/20 text-amber-50; }
+    .tree-xi-badge { @apply text-[9px] font-bold uppercase tracking-[0.2em] text-amber-300; }
+    .table-dark { @apply w-full text-left text-sm; }
+    .table-dark th { @apply border-b border-line px-4 py-3 text-xs font-semibold uppercase tracking-wider text-zinc-400; }
+    .table-dark td { @apply border-b border-line/60 px-4 py-3 text-zinc-200; }
+    .form-label { @apply mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400; }
+    .form-input { @apply w-full rounded-lg border border-line/80 bg-black/35 px-4 py-3 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-500 focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/20; }
+    .form-error { @apply mt-1 text-xs text-rose-300; }
+    .form-hint { @apply mt-1 text-xs text-zinc-500; }
+}
+
+.hero-grid {
+    background-image:
+        linear-gradient(rgba(255,140,0,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,140,0,.08) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+.snowfall {
+    background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,.8) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 80% 40%, rgba(255,255,255,.7) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 40% 70%, rgba(255,255,255,.6) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 65% 15%, rgba(255,255,255,.7) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 10% 80%, rgba(255,255,255,.5) 0 1px, transparent 1.5px);
+    background-size: 220px 220px, 280px 280px, 260px 260px, 320px 320px, 240px 240px;
+    animation: snow 18s linear infinite;
+    opacity: .55;
+}
+@keyframes snow { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 40px 220px, -30px 280px, 20px 260px, -20px 320px, 30px 240px; } }
+.glow-line { background: linear-gradient(90deg, transparent, rgba(255,140,0,.8), transparent); height: 1px; }
+[x-cloak] { display: none !important; }
+
+/* Theme icons */
+html[data-theme="dark"] { color-scheme: dark; }
+.theme-icon-light { display: none; }
+html[data-theme="light"] .theme-icon-light { display: inline; }
+html[data-theme="light"] .theme-icon-dark { display: none; }
+
+/* Light theme: remap the dark palette through Tailwind's colour tokens. */
+html[data-theme="light"] {
+    color-scheme: light;
+    --color-armor: #eef2f7;
+    --color-steel: #e6ebf1;
+    --color-panel: #ffffff;
+    --color-panel-light: #f5f8fb;
+    --color-line: #d7dee7;
+    --color-white: #0f172a;
+    --color-zinc-100: #111827;
+    --color-zinc-200: #1f2937;
+    --color-zinc-300: #374151;
+    --color-zinc-400: #4b5563;
+    --color-zinc-500: #6b7280;
+    --color-zinc-600: #6b7280;
+    --color-zinc-700: #9ca3af;
+    --color-orange-100: #7c2d12;
+    --color-orange-200: #9a3412;
+    --color-orange-300: #c2410c;
+    --color-orange-400: #c2410c;
+    --color-amber-50: #78350f;
+    --color-amber-100: #78350f;
+    --color-amber-200: #92400e;
+    --color-amber-300: #b45309;
+    --color-cyan-100: #155e75;
+    --color-cyan-200: #0e7490;
+    --color-cyan-300: #0891b2;
+    --color-sky-100: #075985;
+    --color-sky-200: #075985;
+    --color-sky-300: #0369a1;
+    --color-emerald-100: #065f46;
+    --color-emerald-200: #065f46;
+    --color-emerald-300: #047857;
+    --color-rose-100: #9f1239;
+    --color-rose-200: #9f1239;
+    --color-rose-300: #be123c;
+    --color-violet-100: #4c1d95;
+    --color-violet-200: #5b21b6;
+    --color-violet-300: #6d28d9;
+    --color-slate-300: #334155;
+    --color-slate-400: #475569;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+}
+
+/* Keep dark hero blocks and photo overlays legible when the site is light. */
+[data-force-dark] {
+    --color-armor: #121417;
+    --color-steel: #1a1d21;
+    --color-panel: #1c2026;
+    --color-panel-light: #252b33;
+    --color-line: #343b45;
+    --color-white: #ffffff;
+    --color-zinc-100: #f4f4f5;
+    --color-zinc-200: #e4e4e7;
+    --color-zinc-300: #d4d4d8;
+    --color-zinc-400: #a1a1aa;
+    --color-zinc-500: #71717a;
+    --color-zinc-600: #52525b;
+    --color-orange-100: #ffedd5;
+    --color-orange-200: #fed7aa;
+    --color-orange-300: #fdba74;
+    --color-orange-400: #fb923c;
+    --color-amber-50: #fffbeb;
+    --color-amber-100: #fef3c7;
+    --color-amber-200: #fde68a;
+    --color-amber-300: #fcd34d;
+    --color-cyan-100: #cffafe;
+    --color-cyan-200: #a5f3fc;
+    --color-cyan-300: #67e8f9;
+    --color-sky-100: #e0f2fe;
+    --color-sky-200: #bae6fd;
+    --color-sky-300: #7dd3fc;
+    --color-emerald-100: #d1fae5;
+    --color-emerald-200: #a7f3d0;
+    --color-emerald-300: #6ee7b7;
+    --color-rose-100: #ffe4e6;
+    --color-rose-200: #fecdd3;
+    --color-rose-300: #fda4af;
+    --color-violet-100: #ede9fe;
+    --color-violet-200: #ddd6fe;
+    --color-violet-300: #c4b5fd;
+}
+
+html[data-theme="light"] .site-backdrop {
+    background:
+        radial-gradient(ellipse at top, rgba(255,106,0,.10), transparent 45%),
+        radial-gradient(ellipse at bottom right, rgba(255,159,26,.08), transparent 35%),
+        linear-gradient(180deg, #f9fbfd 0%, #eef2f7 45%, #e8edf4 100%);
+}
+
+html[data-theme="light"] body { transition: background-color .2s ease, color .2s ease; }
+html[data-theme="light"] .panel,
+html[data-theme="light"] .stat-card {
+    box-shadow: 0 16px 44px rgba(15,23,42,.10), inset 0 1px 0 rgba(255,255,255,.9);
+}
+html[data-theme="light"] .panel-soft {
+    box-shadow: 0 8px 24px rgba(15,23,42,.05);
+}
+
+/* Literal black washes need their own light values (text-black must stay black). */
+html[data-theme="light"] .bg-black\/20:not([data-force-dark] *),
+html[data-theme="light"] .bg-black\/25:not([data-force-dark] *) {
+    background-color: rgba(15,23,42,.035);
+}
+html[data-theme="light"] .bg-black\/30:not([data-force-dark] *) {
+    background-color: rgba(15,23,42,.055);
+}
+html[data-theme="light"] .bg-black\/35:not([data-force-dark] *),
+html[data-theme="light"] .bg-black\/40:not([data-force-dark] *) {
+    background-color: rgba(255,255,255,.80);
+}
+html[data-theme="light"] .bg-black\/50:not([data-force-dark] *) {
+    background-color: rgba(15,23,42,.08);
+}
+html[data-theme="light"] .hero-grid { opacity: .55; }
